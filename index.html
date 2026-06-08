@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>index td8 : fetch</title>
+	<link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+	<main id="photo">
+		<h1>Photo : 105</h1>
+
+
+		<nav id="navigation_galerie" style="margin: 20px 0; text-align: center;">
+			<button id="btn_first">|&lt; Premier</button>
+			<button id="btn_prev">&lt; Précédent</button>
+			<button id="btn_next">Suivant &gt;</button>
+			<button id="btn_last">Dernier &gt;|</button>
+		</nav>
+
+		<section id="la_photo">
+			<p style="padding: 20px; font-style: italic; color: #666;">Chargement de l'image...</p>
+		</section>
+	</main>
+
+	<script id="template_photo" type="text/x-handlebars-template">
+  <div class="photo-container">
+    <img src="{{url}}" alt="{{titre}}" style="max-width: 100%; max-height: 500px; display: block; margin-bottom: 15px;">
+    <h4>{{titre}}</h4>
+    <p>{{description}}</p>
+    <p>{{mime}}, {{width}} x {{height}}</p>
+    
+    <h4 id="la_categorie">categorie : <span>Chargement...</span></h4>
+    
+    <h4>commentaires : </h4>
+    <ul id="les_commentaires"></ul>
+  </div>
+</script>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
+	<script src="js/index.js" defer></script>
+</body>
+
+</html>
