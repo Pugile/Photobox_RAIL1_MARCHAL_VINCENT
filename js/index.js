@@ -245,7 +245,7 @@
     const refreshGalleryUi = (data) => {
       display_galerie(data);
     };
-    load().then(refreshGalleryUi).catch((err) => console.error("\xC9chec galerie initiale :", err));
+    load().then(refreshGalleryUi).catch((err) => console.error(err));
     document.querySelector("#btn_first")?.addEventListener("click", () => {
       first().then(refreshGalleryUi).catch((err) => console.warn(err));
     });
@@ -302,6 +302,10 @@
     const photoId = window.location.hash.replace("#", "");
     if (photoId) {
       getPicture(photoId);
+      const lightbox = document.querySelector("#lightbox");
+      if (lightbox && lightbox.style.display === "flex") {
+        syncLightboxContent();
+      }
     }
   });
 })();

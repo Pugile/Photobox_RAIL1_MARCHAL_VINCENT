@@ -26,7 +26,6 @@ function getPicture(id: number | string): void {
             syncLightbox();
 
             const links = photo.links || (photo.photo && photo.photo.links);
-
             if (links) {
                 if (links.categorie) {
                     loadResource(links.categorie.href)
@@ -67,10 +66,9 @@ window.addEventListener("DOMContentLoaded", () => {
         galleryUi.display_galerie(data);
     };
 
-    gallery.load()
-        .then(refreshGalleryUi)
-        .catch(err => console.error("Échec galerie initiale :", err));
+    gallery.load().then(refreshGalleryUi).catch(err => console.error(err));
 
+    // Listeners Pagination
     document.querySelector("#btn_first")?.addEventListener("click", () => {
         gallery.first().then(refreshGalleryUi).catch(err => console.warn(err));
     });
@@ -93,7 +91,6 @@ window.addEventListener("DOMContentLoaded", () => {
         
         if (vignette) {
             const clickedPhotoId = vignette.getAttribute("data-photoId");
-            
             if (clickedPhotoId) {
                 window.location.hash = clickedPhotoId;
                 if (lightbox) {
@@ -135,5 +132,10 @@ window.addEventListener("hashchange", () => {
     const photoId = window.location.hash.replace("#", "");
     if (photoId) {
         getPicture(photoId);
+        
+        const lightbox = document.querySelector("#lightbox") as HTMLElement;
+        if (lightbox && lightbox.style.display === "flex") {
+            syncLightboxContent();
+        }
     }
 });
