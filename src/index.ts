@@ -132,10 +132,5 @@ window.addEventListener("hashchange", () => {
     const photoId = window.location.hash.replace("#", "");
     if (photoId) {
         getPicture(photoId);
-        
-        const lightbox = document.querySelector("#lightbox") as HTMLElement;
-        if (lightbox && lightbox.style.display === "flex") {
-            syncLightboxContent();
-        }
     }
 });

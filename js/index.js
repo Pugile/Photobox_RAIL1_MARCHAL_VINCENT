@@ -302,10 +302,6 @@
     const photoId = window.location.hash.replace("#", "");
     if (photoId) {
       getPicture(photoId);
-      const lightbox = document.querySelector("#lightbox");
-      if (lightbox && lightbox.style.display === "flex") {
-        syncLightboxContent();
-      }
     }
   });
 })();
