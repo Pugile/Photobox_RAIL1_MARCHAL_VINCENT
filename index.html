@@ -25,27 +25,27 @@
 	</main>
 
 	<script id="template_photo" type="text/x-handlebars-template">
-  <div class="photo-container">
-    <img src="{{url}}" alt="{{titre}}" style="max-width: 100%; max-height: 500px; display: block; margin-bottom: 15px;">
-    <h4>{{titre}}</h4>
-    <p>{{description}}</p>
-    <p>{{mime}}, {{width}} x {{height}}</p>
-    
-    <h4 id="la_categorie">categorie : <span>Chargement...</span></h4>
-    
-    <h4>commentaires : </h4>
-    <ul id="les_commentaires"></ul>
-  </div>
-  <div id="lightbox" style="display: none;">
-  <button id="lightbox_close">Fermer [X]</button>
-  
-  <div class="lightbox-wrapper">
-    <button id="lightbox_prev">&lt;</button>
-    <div id="lightbox_content"></div>
-    <button id="lightbox_next">&gt;</button>
-  </div>
-</div>
-</script>
+		<div class="photo-container">
+			<img src="{{url}}" alt="{{titre}}" style="max-width: 100%; max-height: 500px; display: block; margin-bottom: 15px;">
+			<h4>{{titre}}</h4>
+			<p>{{description}}</p>
+			<p>{{mime}}, {{width}} x {{height}}</p>
+			
+			<h4 id="la_categorie">categorie : <span>Chargement...</span></h4>
+			
+			<h4>commentaires : </h4>
+			<ul id="les_commentaires"></ul>
+		</div>
+	</script> 
+	<div id="lightbox" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 15, 15, 0.95); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; color: #fff;">
+		<button id="lightbox_close" style="position: absolute; top: 25px; right: 25px; background-color: #e74c3c; color: #ffffff; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 4px;">Fermer [X]</button>
+		
+		<div class="lightbox-wrapper" style="display: flex; align-items: center; justify-content: center; gap: 30px; width: 90%; max-height: 85%;">
+			<button id="lightbox_prev" style="background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); font-size: 28px; width: 60px; height: 60px; cursor: pointer; border-radius: 50%;">&lt;</button>
+			<div id="lightbox_content" style="background: #1e1e1e; padding: 25px; border-radius: 8px; max-width: 750px; width: 100%; text-align: center;"></div>
+			<button id="lightbox_next" style="background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); font-size: 28px; width: 60px; height: 60px; cursor: pointer; border-radius: 50%;">&gt;</button>
+		</div>
+	</div>
 
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
 	<script src="js/index.js" defer></script>

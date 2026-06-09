@@ -95,6 +95,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 
                 if (lightbox) {
                     lightbox.style.display = "flex";
+                    syncLightboxContent();
                 }
             }
         }

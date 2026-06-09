@@ -267,6 +267,7 @@
           window.location.hash = clickedPhotoId;
           if (lightbox) {
             lightbox.style.display = "flex";
+            syncLightboxContent();
           }
         }
       }
