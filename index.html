@@ -37,6 +37,18 @@
     <ul id="les_commentaires"></ul>
   </div>
 </script>
+	<div id="lightbox" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 15, 15, 0.95); z-index: 9999; justify-content: center; align-items: center; flex-direction: column;">
+		
+		<button id="lightbox_close" style="position: absolute; top: 25px; right: 25px; background-color: #e74c3c; color: #ffffff; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 4px;">Fermer [X]</button>
+		
+		<div style="display: flex; align-items: center; justify-content: center; gap: 30px; width: 90%; max-height: 85%;">
+			<button id="lightbox_prev" style="background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); font-size: 28px; width: 60px; height: 60px; cursor: pointer; border-radius: 50%;">&lt;</button>
+			
+			<div id="lightbox_content" style="background: #ffffff; padding: 25px; border-radius: 8px; max-width: 750px; width: 100%; overflow-y: auto; max-height: 80vh;"></div>
+			
+			<button id="lightbox_next" style="background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); font-size: 28px; width: 60px; height: 60px; cursor: pointer; border-radius: 50%;">&gt;</button>
+		</div>
+	</div>
 
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
 	<script src="js/index.js" defer></script>

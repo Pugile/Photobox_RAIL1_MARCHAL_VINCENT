@@ -53,3 +53,26 @@ export function last(): Promise<any> {
 export function getCurrentGallery(): any {
     return currentGalleryData;
 }
+
+
+export function getNextPhotoId(currentId: string | number): string | null {
+    if (!currentGalleryData || !currentGalleryData.photos) return null;
+    const photos = currentGalleryData.photos;
+    const index = photos.findIndex((p: any) => String(p.photo.id) === String(currentId));
+    
+    if (index !== -1 && index < photos.length - 1) {
+        return String(photos[index + 1].photo.id);
+    }
+    return null;
+}
+
+export function getPrevPhotoId(currentId: string | number): string | null {
+    if (!currentGalleryData || !currentGalleryData.photos) return null;
+    const photos = currentGalleryData.photos;
+    const index = photos.findIndex((p: any) => String(p.photo.id) === String(currentId));
+    
+    if (index > 0) {
+        return String(photos[index - 1].photo.id);
+    }
+    return null;
+}

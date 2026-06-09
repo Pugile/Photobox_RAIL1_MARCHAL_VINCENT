@@ -141,6 +141,24 @@
     }
     return Promise.reject("Pas de derni\xE8re page");
   }
+  function getNextPhotoId(currentId) {
+    if (!currentGalleryData || !currentGalleryData.photos) return null;
+    const photos = currentGalleryData.photos;
+    const index = photos.findIndex((p) => String(p.photo.id) === String(currentId));
+    if (index !== -1 && index < photos.length - 1) {
+      return String(photos[index + 1].photo.id);
+    }
+    return null;
+  }
+  function getPrevPhotoId(currentId) {
+    if (!currentGalleryData || !currentGalleryData.photos) return null;
+    const photos = currentGalleryData.photos;
+    const index = photos.findIndex((p) => String(p.photo.id) === String(currentId));
+    if (index > 0) {
+      return String(photos[index - 1].photo.id);
+    }
+    return null;
+  }
 
   // src/gallery_ui.ts
   function display_galerie(galleryDonnees) {
@@ -181,6 +199,14 @@
   }
 
   // src/index.ts
+  function syncLightbox() {
+    const originalContent = document.querySelector("#la_photo");
+    const lightboxContent = document.querySelector("#lightbox_content");
+    const lightbox = document.querySelector("#lightbox");
+    if (originalContent && lightboxContent && lightbox && lightbox.classList.contains("active")) {
+      lightboxContent.innerHTML = originalContent.innerHTML;
+    }
+  }
   function getPicture(id) {
     const h1Element = document.querySelector("h1");
     if (h1Element) {
@@ -188,14 +214,21 @@
     }
     loadPicture(id).then((photo) => {
       displayPicture(photo);
+      syncLightbox();
       const links = photo.links || photo.photo && photo.photo.links;
       if (links) {
         if (links.categorie) {
-          loadResource(links.categorie.href).then((catData) => displayCategory(catData)).catch((err) => console.error("Erreur cat\xE9gorie :", err));
+          loadResource(links.categorie.href).then((catData) => {
+            displayCategory(catData);
+            syncLightbox();
+          }).catch((err) => console.error("Erreur cat\xE9gorie :", err));
         }
         const commentsLink = links.commentaires || links.comments;
         if (commentsLink) {
-          loadResource(commentsLink.href).then((commData) => displayComments(commData)).catch((err) => console.error("Erreur commentaires :", err));
+          loadResource(commentsLink.href).then((commData) => {
+            displayComments(commData);
+            syncLightbox();
+          }).catch((err) => console.error("Erreur commentaires :", err));
         }
       }
     }).catch((err) => {
@@ -226,6 +259,7 @@
       last().then(refreshGalleryUi).catch((err) => console.warn(err));
     });
     const galleryContainer = document.querySelector("#la_galerie") || document.body;
+    const lightbox = document.querySelector("#lightbox");
     galleryContainer.addEventListener("click", (event) => {
       const target = event.target;
       const vignette = target.closest(".vignette");
@@ -233,7 +267,34 @@
         const clickedPhotoId = vignette.getAttribute("data-photoId");
         if (clickedPhotoId) {
           window.location.hash = clickedPhotoId;
+          if (lightbox) {
+            lightbox.classList.add("active");
+            syncLightbox();
+          }
         }
+      }
+    });
+    document.querySelector("#lightbox_close")?.addEventListener("click", () => {
+      if (lightbox) {
+        lightbox.classList.remove("active");
+      }
+    });
+    document.querySelector("#lightbox_prev")?.addEventListener("click", () => {
+      const currentId = window.location.hash.replace("#", "") || "105";
+      const prevId = getPrevPhotoId(currentId);
+      if (prevId) {
+        window.location.hash = prevId;
+      } else {
+        console.log("Premi\xE8re image de la liste atteinte.");
+      }
+    });
+    document.querySelector("#lightbox_next")?.addEventListener("click", () => {
+      const currentId = window.location.hash.replace("#", "") || "105";
+      const nextId = getNextPhotoId(currentId);
+      if (nextId) {
+        window.location.hash = nextId;
+      } else {
+        console.log("Derni\xE8re image de la liste atteinte.");
       }
     });
   });
